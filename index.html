@@ -538,7 +538,7 @@ main{max-width:1480px;padding:24px 24px 32px}.hero{padding:1px 0 12px;margin:0 0
 #techDialog .tech-cost-table .tech-table-number{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:480px){#techDialog .tech-cost-table td.tech-raw-cost,#techDialog .tech-cost-table td.tech-reduced-cost,#techDialog .tech-cost-table td.tech-coin-cost{padding-left:4px;padding-right:4px}}
 </style></head><body><main data-layout-revision="27272bcfa763ea3d3e624b69">
-<header class="hero"><div class="hero-badges"><span class="hero-tag beta"><span class="beta-dot" aria-hidden="true"></span><strong>BETA</strong><span class="beta-notice">In-game verification required</span></span><small>Schema 300 · v1.4.133</small></div><div class="hero-title"><svg viewBox="0 0 42 55" class="hero-crystal" aria-hidden="true"><defs><linearGradient id="heroGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5f7ff"/><stop offset=".4" stop-color="#36bbff"/><stop offset="1" stop-color="#1645b8"/></linearGradient></defs><path d="M22 2 37 10 34 27 15 52 5 35 6 15Z" fill="url(#heroGem)" stroke="#6be7ff" stroke-width="1.5"/><path d="M22 2 19 24 6 15 5 35 19 24 15 52 34 27 19 24 37 10 22 2" fill="none" stroke="#bcefff" stroke-width="1.1"/><path d="M22 2 19 24 37 10Z" fill="#e2fcff" opacity=".65"/></svg><h1>Crystal Tech Simulator</h1></div><p>Plan your Crystal Tech, optimize your research, and find out how much financial damage your next KvK will deal to your wallet.</p></header>
+<header class="hero"><div class="hero-badges"><span class="hero-tag beta"><span class="beta-dot" aria-hidden="true"></span><strong>BETA</strong><span class="beta-notice">In-game verification required</span></span><small>Schema 300 · v1.4.134</small></div><div class="hero-title"><svg viewBox="0 0 42 55" class="hero-crystal" aria-hidden="true"><defs><linearGradient id="heroGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5f7ff"/><stop offset=".4" stop-color="#36bbff"/><stop offset="1" stop-color="#1645b8"/></linearGradient></defs><path d="M22 2 37 10 34 27 15 52 5 35 6 15Z" fill="url(#heroGem)" stroke="#6be7ff" stroke-width="1.5"/><path d="M22 2 19 24 6 15 5 35 19 24 15 52 34 27 19 24 37 10 22 2" fill="none" stroke="#bcefff" stroke-width="1.1"/><path d="M22 2 19 24 37 10Z" fill="#e2fcff" opacity=".65"/></svg><h1>Crystal Tech Simulator</h1></div><p>Plan your Crystal Tech, optimize your research, and find out how much financial damage your next KvK will deal to your wallet.</p></header>
 <div id="sharedPlanBanner" class="shared-plan-banner" hidden><span id="sharedPlanMessage" role="status">Shared plan preview · your local plan is protected.</span><div><button id="saveSharedPlan" type="button">Save as my plan</button><button id="leaveSharedPlan" type="button">Return to my plan</button></div></div><section class="top-controls dash-panel building-planner" aria-label="Crystal building target levels">
 <div class="center-control"><label for="targetCenter">Crystal Research Center</label><select id="targetCenter"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9">Level 9</option><option value="10">Level 10</option><option value="11">Level 11</option><option value="12">Level 12</option><option value="13">Level 13</option><option value="14">Level 14</option><option value="15">Level 15</option><option value="16">Level 16</option><option value="17">Level 17</option><option value="18">Level 18</option><option value="19">Level 19</option><option value="20">Level 20</option><option value="21">Level 21</option><option value="22">Level 22</option><option value="23">Level 23</option><option value="24">Level 24</option><option value="25" selected>Level 25</option></select><div class="building-compact-metrics" aria-live="polite"><div><span>Crystal cost</span><strong id="rcCompactCost">—</strong></div><div><span>Building speedups</span><strong id="rcCompactSpeedups">—</strong><small class="compact-no-help">Without helps: <span id="rcWithoutHelp">—</span></small></div></div></div>
 <div class="center-control"><label for="mineTarget">Crystal Mine</label><select id="mineTarget"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9">Level 9</option><option value="10">Level 10</option><option value="11">Level 11</option><option value="12">Level 12</option><option value="13">Level 13</option><option value="14">Level 14</option><option value="15">Level 15</option><option value="16">Level 16</option><option value="17">Level 17</option><option value="18">Level 18</option><option value="19">Level 19</option><option value="20">Level 20</option><option value="21">Level 21</option><option value="22">Level 22</option><option value="23">Level 23</option><option value="24">Level 24</option><option value="25" selected>Level 25</option></select><div class="building-compact-metrics" aria-live="polite"><div><span>Crystal cost</span><strong id="mineCompactCost">—</strong></div><div><span>Building speedups</span><strong id="mineCompactSpeedups">—</strong><small class="compact-no-help">Without helps: <span id="mineWithoutHelp">—</span></small></div></div></div>
@@ -1951,129 +1951,129 @@ $("clearPlan").onclick=()=>{if(!window.confirm("Clear all planned research upgra
 $("undoPlan").onclick=()=>movePlanHistory(undoHistory,redoHistory,"Previous research plan restored.");
 $("redoPlan").onclick=()=>movePlanHistory(redoHistory,undoHistory,"Research plan change reapplied.");
 $("maxCuttingCorners").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("maxCuttingCorners").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
-  const cap=Math.max(center("targetCenter"),...by[1012].rows.map(r=>r.center),...by[1017].rows.map(r=>r.center));
+  const cap=Math.max(center("center"),...by[1012].rows.map(r=>r.center),...by[1017].rows.map(r=>r.center));
   const priority=$("discountTroopPriority").value;
-  const result=quickDiscountPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority);
+  const result=quickDiscountPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority);
   if(!result.ok){showResearchError("Cutting Corners path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("priorityI").checked&&$("priorityII").checked&&!$("ecoPriority").checked){notice("Cutting Corners I and II are already maxed.");return}
   snapshot();$("awakePriority").checked=false;$("runePriority").checked=false;guide=null;$("damagePriority").checked=false;$("rallyPriority").checked=false;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;
   $("ecoPriority").checked=false;$("hospitalPriority").checked=false;$("formationPriority").checked=false;$("formationIIPriority").checked=false;$("healingPriority").checked=false;$("healingIIPriority").checked=false;selected=1017;render();
   notice("Cutting Corners I 5/5 · II 10/10 · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan. "+(priority==="auto"?"Cheapest valid path.":"Troop priority: "+priority+" (equal-cost paths)."));
 };
 $("maxEcoTech").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("maxEcoTech").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const ids=[1012,1017,1018,1011,1013];
-  const cap=Math.max(center("targetCenter"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
+  const cap=Math.max(center("center"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
   const priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority);
   if(!result.ok){showResearchError("Eco research path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&!$("hospitalPriority").checked&&!$("formationPriority").checked&&!$("healingPriority").checked&&!$("healingIIPriority").checked&&!$("rallyPriority").checked&&!$("damagePriority").checked&&!$("awakePriority").checked){notice("Economy technologies are already maxed.");return}
   snapshot();$("awakePriority").checked=false;$("runePriority").checked=false;guide=null;$("damagePriority").checked=false;$("rallyPriority").checked=false;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;$("ecoPriority").checked=true;
   $("hospitalPriority").checked=false;$("formationPriority").checked=false;$("formationIIPriority").checked=false;$("healingPriority").checked=false;$("healingIIPriority").checked=false;selected=1018;render();
   notice("Max Eco Tech · Cutting Corners I & II → Cultural Exchange → Barbarian Bounties → Karaku Reports (required prerequisites first) · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan.");
 };
 $("maxRallyCap").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("maxRallyCap").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const ids=[1012,1017,1018,1011,1013,1002,1015];
-  const cap=Math.max(center("targetCenter"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
+  const cap=Math.max(center("center"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
   const priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority,false,false,false,false,true);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority,false,false,false,false,true);
   if(!result.ok){showResearchError("Rally capacity research path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&$("rallyPriority").checked&&!$("damagePriority").checked&&!$("awakePriority").checked){notice("Economy technologies and Leadership I and II are already maxed.");return}
   snapshot();$("awakePriority").checked=false;$("runePriority").checked=false;guide=null;$("damagePriority").checked=false;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;$("ecoPriority").checked=true;$("rallyPriority").checked=true;$("hospitalPriority").checked=false;$("formationPriority").checked=false;$("formationIIPriority").checked=false;$("healingPriority").checked=false;$("healingIIPriority").checked=false;
   selected=1015;render();
   notice("Max Rally Cap · Cutting Corners → Cultural Exchange → Barbarian Bounties → Karaku Reports → Leadership I 5/5 → Leadership II 10/10 · +50% combined rallied army capacity (additive estimate) · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan.");
 };
 $("sixTroops").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("sixTroops").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const ids=[1012,1017,1018,1011,1013,1021];
-  const cap=Math.max(center("targetCenter"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
+  const cap=Math.max(center("center"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
   const priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority,false,true);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority,false,true);
   if(!result.ok){showResearchError("6 Troops research path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&$("formationPriority").checked&&!$("formationIIPriority").checked&&!$("hospitalPriority").checked&&!$("healingPriority").checked&&!$("healingIIPriority").checked&&!$("rallyPriority").checked&&!$("damagePriority").checked&&!$("awakePriority").checked){notice("Economy technologies and Expanded Formations I are already maxed.");return}
   snapshot();$("awakePriority").checked=false;$("runePriority").checked=false;guide=null;$("damagePriority").checked=false;$("rallyPriority").checked=false;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;$("ecoPriority").checked=true;$("formationPriority").checked=true;$("formationIIPriority").checked=false;$("hospitalPriority").checked=false;
   $("healingPriority").checked=false;$("healingIIPriority").checked=false;selected=1021;render();
   notice("6 Troops · Cutting Corners → Cultural Exchange → Barbarian Bounties → Karaku Reports → Expanded Formations I 1/1 (required prerequisites first) · +1 troop dispatch limit · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan.");
 };
 $("sevenTroops").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("sevenTroops").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const ids=[1012,1017,1018,1011,1013,1021,1040];
-  const cap=Math.max(center("targetCenter"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
+  const cap=Math.max(center("center"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
   const priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority,false,true,false,false,false,false,false,true);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority,false,true,false,false,false,false,false,true);
   if(!result.ok){showResearchError("7 Troops research path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&$("formationPriority").checked&&$("formationIIPriority").checked&&!$("hospitalPriority").checked&&!$("healingPriority").checked&&!$("healingIIPriority").checked&&!$("rallyPriority").checked&&!$("damagePriority").checked&&!$("awakePriority").checked){notice("Economy technologies and Expanded Formations I and II are already maxed.");return}
   snapshot();$("awakePriority").checked=false;$("runePriority").checked=false;guide=null;$("damagePriority").checked=false;$("rallyPriority").checked=false;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;$("ecoPriority").checked=true;$("formationPriority").checked=true;$("formationIIPriority").checked=true;$("hospitalPriority").checked=false;
   $("healingPriority").checked=false;$("healingIIPriority").checked=false;selected=1040;render();
   notice("7 Troops · Cutting Corners → Cultural Exchange → Barbarian Bounties → Karaku Reports → Expanded Formations I 1/1 → Expanded Formations II 1/1 (required prerequisites first) · +2 troop dispatch limit · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan.");
 };
 $("maxHealingI").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("maxHealingI").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const ids=[1012,1017,1018,1011,1013,1026];
-  const cap=Math.max(center("targetCenter"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
+  const cap=Math.max(center("center"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
   const priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority,false,false,true);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority,false,false,true);
   if(!result.ok){showResearchError("Healing research path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&$("healingPriority").checked&&!$("healingIIPriority").checked&&!$("hospitalPriority").checked&&!$("formationPriority").checked&&!$("rallyPriority").checked&&!$("damagePriority").checked&&!$("awakePriority").checked){notice("Economy technologies and Special Concoctions I are already maxed.");return}
   snapshot();$("awakePriority").checked=false;$("runePriority").checked=false;guide=null;$("damagePriority").checked=false;$("rallyPriority").checked=false;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;$("ecoPriority").checked=true;$("healingPriority").checked=true;$("hospitalPriority").checked=false;$("formationPriority").checked=false;$("formationIIPriority").checked=false;
   $("healingIIPriority").checked=false;selected=1026;render();
   notice("Max Healing Tec I · Cutting Corners → Cultural Exchange → Barbarian Bounties → Karaku Reports → Special Concoctions I 10/10 (required prerequisites first) · −15% T5 healing resource cost · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan.");
 };
 $("maxHealingII").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("maxHealingII").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const ids=[1012,1017,1018,1011,1013,1026,1039];
-  const cap=Math.max(center("targetCenter"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
+  const cap=Math.max(center("center"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
   const priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority,false,false,true,true);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority,false,false,true,true);
   if(!result.ok){showResearchError("Healing II research path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&$("healingIIPriority").checked&&!$("hospitalPriority").checked&&!$("formationPriority").checked&&!$("rallyPriority").checked&&!$("damagePriority").checked&&!$("awakePriority").checked){notice("Economy technologies and Special Concoctions I and II are already maxed.");return}
   snapshot();$("awakePriority").checked=false;$("runePriority").checked=false;guide=null;$("damagePriority").checked=false;$("rallyPriority").checked=false;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;$("ecoPriority").checked=true;$("healingPriority").checked=true;$("healingIIPriority").checked=true;$("hospitalPriority").checked=false;$("formationPriority").checked=false;$("formationIIPriority").checked=false;
   selected=1039;render();
   notice("Max Healing Tec II · Cutting Corners → Cultural Exchange → Barbarian Bounties → Karaku Reports → Special Concoctions I & II 10/10 (required prerequisites first) · −40% combined T5 healing resource cost (additive estimate) · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan.");
 };
 $("maxHospital").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("maxHospital").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const ids=[1012,1017,1018,1011,1013,1034];
-  const cap=Math.max(center("targetCenter"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
+  const cap=Math.max(center("center"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
   const priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority,true);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority,true);
   if(!result.ok){showResearchError("Hospital research path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&$("hospitalPriority").checked&&!$("rallyPriority").checked&&!$("damagePriority").checked&&!$("awakePriority").checked){notice("Economy and hospital technologies are already maxed.");return}
   snapshot();$("awakePriority").checked=false;$("runePriority").checked=false;guide=null;$("damagePriority").checked=false;$("rallyPriority").checked=false;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;$("ecoPriority").checked=true;$("hospitalPriority").checked=true;
   $("formationPriority").checked=false;$("formationIIPriority").checked=false;$("healingPriority").checked=false;$("healingIIPriority").checked=false;selected=1034;render();
   notice("Max Hospital · Cutting Corners → Cultural Exchange → Barbarian Bounties → Karaku Reports → Emergency Support 10/10 (required prerequisites first) · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan.");
 };
 $("maxDamage").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("maxDamage").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const ids=[1012,1017,1018,1011,1013,1031,1039];
-  const cap=Math.max(center("targetCenter"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
+  const cap=Math.max(center("center"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
   const priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority,false,false,false,false,false,true);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority,false,false,false,false,false,true);
   if(!result.ok){showResearchError("Damage research path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&$("damagePriority").checked&&!$("awakePriority").checked){notice("Economy technologies and Drawn Blades are already maxed.");return}
   snapshot();$("awakePriority").checked=false;$("runePriority").checked=false;guide=null;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;$("ecoPriority").checked=true;$("damagePriority").checked=true;$("rallyPriority").checked=false;$("hospitalPriority").checked=false;$("formationPriority").checked=false;$("formationIIPriority").checked=false;$("healingPriority").checked=false;$("healingIIPriority").checked=false;
   selected=1031;render();
   notice("Max Damage · Cutting Corners → Cultural Exchange → Barbarian Bounties → Karaku Reports → Drawn Blades 15/15 (required prerequisites first) · +10% damage bonus · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan.");
 };
 $("maxRunecraft").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("maxRunecraft").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const ids=[1012,1017,1018,1011,1013,1032];
-  const cap=Math.max(center("targetCenter"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
+  const cap=Math.max(center("center"),...ids.flatMap(id=>by[id].rows.map(r=>r.center)));
   const priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority,false,false,false,false,false,false,false,false,true);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority,false,false,false,false,false,false,false,false,true);
   if(!result.ok){showResearchError("Runecraft research path unavailable",[result.error]);return}
-  if(!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&$("runePriority").checked){notice("Economy technologies and Runecraft are already maxed.");return}
   snapshot();guide=null;assignPlan(result.plan);$("targetCenter").value=result.cap;
   for(const id of ["hospitalPriority","formationPriority","formationIIPriority","healingPriority","healingIIPriority","rallyPriority","damagePriority","awakePriority"])$(id).checked=false;
   for(const id of ["sequenceDiscount","priorityI","priorityII","ecoPriority","runePriority"])$(id).checked=true;
@@ -2081,11 +2081,11 @@ $("maxRunecraft").onclick=()=>{
   notice("Runecraft · Max Eco Tech → Runecraft 1/1 (required prerequisites first) · "+result.additions+" added levels · Research Center Lv. "+result.cap+" · "+fmt(result.net)+" reduced crystals for the selected plan.");
 };
 $("maxAwake").onclick=()=>{
+  if(!window.confirm("Replace your current research plan with "+$("maxAwake").textContent.trim()+"? All planned upgrades will be reset. Completed research and settings will be preserved. You can undo this change."))return;
   sync();
   const cap=25,priority=$("discountTroopPriority").value;
-  const result=quickEcoPlan(target,current,cap,researchDiscount(cap,$("discount").value),priority,false,false,false,false,false,false,true);
+  const result=quickEcoPlan({...current},current,cap,researchDiscount(cap,$("discount").value),priority,false,false,false,false,false,false,true);
   if(!result.ok){showResearchError("Awakening research path unavailable",[result.error]);return}
-  if(!$('runePriority').checked&&!result.additions&&cap===center("targetCenter")&&$("sequenceDiscount").checked&&$("ecoPriority").checked&&$("awakePriority").checked){notice("Economy technologies and all four Awakening stages are already maxed.");return}
   snapshot();guide=null;assignPlan(result.plan);$("targetCenter").value=result.cap;
   $("sequenceDiscount").checked=true;$("priorityI").checked=true;$("priorityII").checked=true;$("ecoPriority").checked=true;$("awakePriority").checked=true;$("runePriority").checked=false;$("damagePriority").checked=false;$("rallyPriority").checked=false;$("hospitalPriority").checked=false;$("formationPriority").checked=false;$("formationIIPriority").checked=false;$("healingPriority").checked=false;$("healingIIPriority").checked=false;
   selected=1045;render();
