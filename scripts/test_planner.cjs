@@ -183,3 +183,25 @@ assert.equal(group(price(recording,empty,25,0,true).steps)[0].to,2);
 recording=rec(recording,g2,g1,25,0,true);assert.equal(recording.length,1);
 assert.equal(price([{id:1011,level:1}],empty,25,0,true).ok,false);
 console.log("Guide recorder tests passed: click order, grouping, removal and invalid path rejection.");
+
+/* Regression: exact fractional discount rounding and research guide alignment. */
+assert.equal(ctx.researchNet(304500,ctx.researchDiscount(21,0),0.15),248777);
+const discountEco21=ctx.quickEcoPlan(empty,empty,21,ctx.researchDiscount(21,0),"auto");
+assert.equal(discountEco21.ok,true);
+assert.equal(discountEco21.net,19907378);
+const discountEco25=ctx.quickEcoPlan(empty,empty,25,ctx.researchDiscount(25,0),"auto");
+assert.equal(discountEco25.net,19507610);
+const discountFlat=ctx.crystalBreakdown(discountEco21.raw,3600000,discountEco21.order.steps,21,0,false,true);
+assert.equal(discountFlat.netResearch,ctx.priceGuide(discountEco21.order.steps,empty,21,0,false).steps.reduce((n,x)=>n+x.net,0));
+const guideUnoptimized=ctx.makeResearchOrder(full,empty,25,[]).steps;
+const guideOptimized=ctx.ecoResearchOrder(full,empty,25,.05).steps;
+const guideComparison=ctx.guideCostComparison(guideUnoptimized,empty,25,0,true,guideOptimized);
+assert.equal(guideComparison.ok,true);
+assert.equal(guideComparison.recordedNet,125184810);
+assert.equal(guideComparison.plannerNet,121175850);
+assert.equal(guideComparison.difference,4008960);
+const guideAligned=ctx.reconcileGuideEntries(guideOptimized,empty,full,25,guideOptimized);
+assert.equal(guideAligned.complete,true);
+assert.equal(ctx.guideCostComparison(guideAligned.entries,empty,25,0,true,guideOptimized).difference,0);
+assert.equal(ctx.guideCostComparison(guideUnoptimized.slice(1),empty,25,0,true,guideOptimized).ok,false);
+console.log("Reduced crystal regression tests passed: exact rounding, per-level flat costs, guide comparison and optimized order.");
