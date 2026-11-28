@@ -485,8 +485,9 @@ main{max-width:1480px;padding:24px 24px 32px}.hero{padding:1px 0 12px;margin:0 0
 .hero-totals .metric.coin-metric:not(.crystal-metric) .metric-title .metric-icon{width:24px;height:24px;flex:0 0 24px;width:clamp(18px,9cqw,34px);height:clamp(18px,9cqw,34px);flex-basis:clamp(18px,9cqw,34px)}
 .hero-totals .metric.coin-metric:not(.crystal-metric)>#seasonCoins{font-size:36px;font-size:clamp(22px,13cqw,54px);line-height:1.12;text-align:center;width:100%;margin:0;white-space:normal;overflow-wrap:anywhere}
 .hero-totals .metric.coin-metric:not(.crystal-metric) .metric-footnote{font-size:12px;font-size:clamp(10px,4.2cqw,15px);line-height:1.35;text-align:center;width:100%;margin:0}
+.guide-cost-compare{padding:10px 12px;border:1px solid #485565;background:#192733;border-radius:7px;margin:0 0 14px}.guide-cost-compare-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;color:#d7eaf6}.guide-cost-compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 6px}.guide-cost-compare-grid>div{background:#243643;padding:8px;border-radius:5px;min-width:0}.guide-cost-compare-grid small,.guide-cost-compare-grid strong{display:block;overflow-wrap:anywhere}.guide-cost-compare-grid small{font-size:11px;color:#b8c6d6}.guide-cost-compare-grid strong{font-size:clamp(14px,1.8vw,22px);color:#9edbff;font-variant-numeric:tabular-nums}.guide-cost-compare #guidePotentialNet{color:#8ce4b5}.guide-cost-compare #optimizeGuide{background:#275747;color:#dcf7e9;border-color:#629a84;font-weight:650;font-size:12px}.guide-cost-compare #optimizeGuide:disabled{opacity:.45;cursor:default}@media(max-width:480px){.guide-cost-compare-grid{grid-template-columns:1fr}}
 </style></head><body><main data-layout-revision="27272bcfa763ea3d3e624b69">
-<header class="hero"><div class="hero-badges"><span class="hero-tag beta"><span class="beta-dot" aria-hidden="true"></span><strong>BETA</strong><span class="beta-notice">In-game verification required</span></span><small>Schema 300 · v1.4.115</small></div><div class="hero-title"><svg viewBox="0 0 42 55" class="hero-crystal" aria-hidden="true"><defs><linearGradient id="heroGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5f7ff"/><stop offset=".4" stop-color="#36bbff"/><stop offset="1" stop-color="#1645b8"/></linearGradient></defs><path d="M22 2 37 10 34 27 15 52 5 35 6 15Z" fill="url(#heroGem)" stroke="#6be7ff" stroke-width="1.5"/><path d="M22 2 19 24 6 15 5 35 19 24 15 52 34 27 19 24 37 10 22 2" fill="none" stroke="#bcefff" stroke-width="1.1"/><path d="M22 2 19 24 37 10Z" fill="#e2fcff" opacity=".65"/></svg><h1>Crystal Tech Simulator</h1></div><p>Plan your Crystal Tech, optimize your research, and find out how much financial damage your next KvK will deal to your wallet.</p></header>
+<header class="hero"><div class="hero-badges"><span class="hero-tag beta"><span class="beta-dot" aria-hidden="true"></span><strong>BETA</strong><span class="beta-notice">In-game verification required</span></span><small>Schema 300 · v1.4.116</small></div><div class="hero-title"><svg viewBox="0 0 42 55" class="hero-crystal" aria-hidden="true"><defs><linearGradient id="heroGem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5f7ff"/><stop offset=".4" stop-color="#36bbff"/><stop offset="1" stop-color="#1645b8"/></linearGradient></defs><path d="M22 2 37 10 34 27 15 52 5 35 6 15Z" fill="url(#heroGem)" stroke="#6be7ff" stroke-width="1.5"/><path d="M22 2 19 24 6 15 5 35 19 24 15 52 34 27 19 24 37 10 22 2" fill="none" stroke="#bcefff" stroke-width="1.1"/><path d="M22 2 19 24 37 10Z" fill="#e2fcff" opacity=".65"/></svg><h1>Crystal Tech Simulator</h1></div><p>Plan your Crystal Tech, optimize your research, and find out how much financial damage your next KvK will deal to your wallet.</p></header>
 <div id="sharedPlanBanner" class="shared-plan-banner" hidden><span id="sharedPlanMessage" role="status">Shared plan preview · your local plan is protected.</span><div><button id="saveSharedPlan" type="button">Save as my plan</button><button id="leaveSharedPlan" type="button">Return to my plan</button></div></div><section class="top-controls dash-panel building-planner" aria-label="Crystal building target levels">
 <div class="center-control"><label for="targetCenter">Crystal Research Center</label><select id="targetCenter"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9">Level 9</option><option value="10">Level 10</option><option value="11">Level 11</option><option value="12">Level 12</option><option value="13">Level 13</option><option value="14">Level 14</option><option value="15">Level 15</option><option value="16">Level 16</option><option value="17">Level 17</option><option value="18">Level 18</option><option value="19">Level 19</option><option value="20">Level 20</option><option value="21">Level 21</option><option value="22">Level 22</option><option value="23">Level 23</option><option value="24">Level 24</option><option value="25" selected>Level 25</option></select><div class="building-compact-metrics" aria-live="polite"><div><span>Crystal cost</span><strong id="rcCompactCost">—</strong></div><div><span>Building speedups</span><strong id="rcCompactSpeedups">—</strong><small class="compact-no-help">Without helps: <span id="rcWithoutHelp">—</span></small></div></div></div>
 <div class="center-control"><label for="mineTarget">Crystal Mine</label><select id="mineTarget"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9">Level 9</option><option value="10">Level 10</option><option value="11">Level 11</option><option value="12">Level 12</option><option value="13">Level 13</option><option value="14">Level 14</option><option value="15">Level 15</option><option value="16">Level 16</option><option value="17">Level 17</option><option value="18">Level 18</option><option value="19">Level 19</option><option value="20">Level 20</option><option value="21">Level 21</option><option value="22">Level 22</option><option value="23">Level 23</option><option value="24">Level 24</option><option value="25" selected>Level 25</option></select><div class="building-compact-metrics" aria-live="polite"><div><span>Crystal cost</span><strong id="mineCompactCost">—</strong></div><div><span>Building speedups</span><strong id="mineCompactSpeedups">—</strong><small class="compact-no-help">Without helps: <span id="mineWithoutHelp">—</span></small></div></div></div>
@@ -518,6 +519,11 @@ main{max-width:1480px;padding:24px 24px 32px}.hero{padding:1px 0 12px;margin:0 0
   <details class="guide-help"><summary>About the guide</summary><p>Research is recorded automatically. Manual upgrades retain their valid order; quick plans rebuild the optimized guide. Costs use current research settings and may differ from the dashboard estimate.</p></details>
 </div>
 <div class="guide-totals" id="guideTotals" aria-label="Research guide totals"></div>
+<section class="guide-cost-compare" aria-label="Research order cost comparison">
+  <div class="guide-cost-compare-head"><strong>Research order comparison</strong><button id="optimizeGuide" type="button" disabled>Optimize Research Guide</button></div>
+  <div class="guide-cost-compare-grid"><div><small>Recorded guide · reduced</small><strong id="guideRecordedNet">—</strong></div><div><small>Planner order · reduced</small><strong id="guidePlannerNet">—</strong></div><div><small id="guidePotentialLabel">Potential savings</small><strong id="guidePotentialNet">—</strong></div></div>
+  <small id="guideCompareNote" role="status">Complete the research plan to compare costs. Research only; buildings excluded.</small>
+</section>
 <section class="guide-export-section" aria-label="Guide exports">
   <h3 class="guide-section-heading">Export guide</h3>
   <div class="guide-export-actions">
@@ -615,6 +621,13 @@ function priceGuide(entries,start,cap,extra,applyDiscount){
   }
   return {ok:true,steps:out};
 }
+function guideCostComparison(entries,start,cap,extra,applyDiscount,sequence){
+  const recorded=priceGuide(entries,start,cap,extra,applyDiscount),planner=priceGuide(sequence,start,cap,extra,applyDiscount);
+  const key=steps=>steps.map(s=>s.id+":"+s.level).sort().join(",");
+  if(!recorded.ok||!planner.ok||key(recorded.steps)!==key(planner.steps))return {ok:false};
+  const total=r=>r.steps.reduce((n,x)=>n+x.net,0),recordedNet=total(recorded),plannerNet=total(planner);
+  return {ok:true,recordedNet,plannerNet,difference:recordedNet-plannerNet};
+}
 function groupGuideSteps(steps){
   const groups=[];
   for(const s of steps){const last=groups[groups.length-1];if(last&&last.id===s.id&&last.to+1===s.level){last.to=s.level;last.cost+=s.cost;last.net+=s.net;last.seconds+=s.seconds;last.coin+=s.coin}else groups.push({id:s.id,from:s.level,to:s.level,cost:s.cost,net:s.net,seconds:s.seconds,coin:s.coin,awake:s.awake})}
@@ -647,13 +660,20 @@ function centerDiscount(level){
   return [0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.2,1.4,1.6,1.8,2,2.2,2.4,2.6,2.8,3,3.3,3.6,4,4.5,5][n-1]/100;
 }
 function researchDiscount(rcLevel,extraPercent){return Math.min(.99,centerDiscount(rcLevel)+Math.max(0,Number(extraPercent)||0)/100)}
-function researchNet(cost,baseDiscount,cuttingCorners=0){return Math.round(cost*(1-Math.min(.99,baseDiscount+cuttingCorners)))}
-function crystalBreakdown(base,build,steps,rcLevel,extraPercent,seq,complete){
+function researchNet(cost,baseDiscount,cuttingCorners=0){
+  // Normalize fractional rates to integer parts per million before rounding.
+  // All schema-300 costs and allowed UI discount steps fit safely in this range.
+  const scale=1000000,rate=Math.max(0,Math.min(990000,Math.round((baseDiscount+cuttingCorners)*scale)));
+  return Math.floor((cost*(scale-rate)+scale/2)/scale);
+}
+function crystalBreakdown(base,build,steps,rcLevel,extraPercent,seq,complete,selectedRows=null){
   const centerRate=centerDiscount(rcLevel),flat=researchDiscount(rcLevel,extraPercent);
   const sumSteps=fn=>steps.reduce((s,r)=>s+fn(r),0);
   const sequential=seq&&complete;
-  const afterCenter=sequential?sumSteps(r=>researchNet(r.cost,centerRate)):researchNet(base,centerRate);
-  const afterExtra=sequential?sumSteps(r=>researchNet(r.cost,flat)):researchNet(base,flat);
+  const costRows=complete?steps:selectedRows;
+  const flatTotal=rate=>costRows?costRows.reduce((s,r)=>s+researchNet(r.cost,rate),0):researchNet(base,rate);
+  const afterCenter=flatTotal(centerRate);
+  const afterExtra=flatTotal(flat);
   const netResearch=sequential?sumSteps(r=>researchNet(r.cost,flat,r.priorDiscount)):afterExtra;
   return {baseResearch:base,netResearch,build,full:base+build,net:netResearch+build,centerSaved:base-afterCenter,extraSaved:afterCenter-afterExtra,techSaved:afterExtra-netResearch,saved:base-netResearch};
 }
@@ -1254,6 +1274,13 @@ function renderGuide(){
   const pageCount=$("guidePageCount");pageCount.hidden=true;
   $("guideRows").innerHTML=groups.map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeAttr(by[s.id].name)+(s.awake?' (auto)':'')+'</td><td>'+s.from+(s.to===s.from?'':'–'+s.to)+'</td><td>'+fmt(s.cost)+'</td><td>'+fmt(s.net)+'</td><td>'+dur(s.seconds)+'</td><td>'+fmt(s.coin)+'</td></tr>').join("")||'<tr><td colspan="7">No research recorded yet.</td></tr>';
   const enabled=!!guide&&guide.complete&&steps.length>0&&result.ok;
+  const comparison=enabled&&lastSequenceComplete?guideCostComparison(guide.entries,guide.start,guide.cap,guide.extra,guide.seq,lastSequence):{ok:false};
+  $("guideRecordedNet").textContent=comparison.ok?fmt(comparison.recordedNet):"—";
+  $("guidePlannerNet").textContent=comparison.ok?fmt(comparison.plannerNet):"—";
+  $("guidePotentialLabel").textContent=comparison.ok&&comparison.difference<0?"Recorded guide saves more":"Potential savings";
+  $("guidePotentialNet").textContent=comparison.ok?fmt(Math.abs(comparison.difference)):"—";
+  $("guideCompareNote").textContent=!comparison.ok?"Complete the research plan to compare costs. Research only; buildings excluded.":comparison.difference>0?"The recorded order costs more. Optimize to use the planner order without changing technology targets.":comparison.difference<0?"The recorded guide is cheaper than the planner order; it will be preserved.":"Both orders have the same research cost.";
+  $("optimizeGuide").disabled=!comparison.ok||comparison.difference<=0;
   for(const id of ["guideCopy","guideExport","guideCSV"])$(id).disabled=!enabled;
   for(const id of ["guidePDF","guidePNG","guideZIP"])$(id).disabled=!enabled||guideVisualBusy;
   if(!guide){$("guideText").value="";return}
@@ -1271,6 +1298,14 @@ function renderGuide(){
   const lines=["# "+($("guideTitle").value.trim()||"Crystal Technology Research Guide"),"Research Center Lv. "+guide.cap+" · reached before research","Starting research: "+(baseline||"None"),"",...groups.map((s,i)=>(i+1)+". **"+by[s.id].name+"** — Lv. "+s.from+(s.to===s.from?"":"–"+s.to)+(s.awake?" (automatic unlock)":"")),"","**Base crystals:** "+fmt(base),"**Estimated crystals:** "+fmt(net),"**Saved:** "+fmt(base-net),"**Base research time:** "+dur(time),"**Research time without helps:** "+dur(helpTimes.without),"**Research time with helps:** "+dur(helpTimes.withHelp),"**Saved by helps:** "+dur(helpTimes.saved),"**Season coins:** "+fmt(coins),"","Research speed: +"+$("speed").value+"% · Alliance helps: "+$("researchHelps").value+" · Minimum per help: "+$("minHelpSeconds").value+"s. Research only; building costs excluded. Times and discounts are estimates.","Made by Vinc69cmAløT#1689"];
   $("guideText").value=lines.join("\n");
 }
+$("optimizeGuide").onclick=()=>{
+  if(!guide||!guide.complete||!lastSequenceComplete)return;
+  const comparison=guideCostComparison(guide.entries,guide.start,guide.cap,guide.extra,guide.seq,lastSequence);
+  if(!comparison.ok||comparison.difference<=0)return;
+  if(!window.confirm("Optimize the recorded guide? Save "+fmt(comparison.difference)+" crystals by replacing its research order. Technology levels remain unchanged. You can undo this change."))return;
+  snapshot();guide={...guide,entries:lastSequence.map(({id,level})=>({id,level}))};render();
+  notice("Research Guide optimized · "+fmt(comparison.difference)+" crystals saved compared to the recorded order.");
+};
 $("guideTitle").oninput=()=>{renderGuide();saveLocalPlan()};
 $("guideCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("guideText").value);notice("Discord guide copied.")}catch{ $("guideDiscordPreview").open=true;$("guideText").focus();$("guideText").select();notice("Select and copy the guide text manually.")}};
 $("guideExport").onclick=()=>download("Crystal_Tech_Guide.md",$("guideText").value,"text/markdown;charset=utf-8");
@@ -1794,7 +1829,7 @@ function renderSequence(){
   $("seasonCoins").textContent=fmt(season);
   const base=sum(T.map(cost));
   const complete=order.blocked.length===0;
-  const breakdown=crystalBreakdown(base,build,order.steps,rcLevel,$("discount").value,seq,complete);
+  const breakdown=crystalBreakdown(base,build,order.steps,rcLevel,$("discount").value,seq,complete,T.flatMap(t=>slice(t)));
   const overall=breakdown.net;
   $("net").textContent=fmt(breakdown.netResearch);
   $("saved").textContent=fmt(breakdown.saved)+" saved"+(seq&&!complete?" · partial plan":"");
