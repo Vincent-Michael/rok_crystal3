@@ -1,4 +1,4 @@
-const {app,BrowserWindow,Menu,protocol,net,session,shell}=require('electron');
+const {app,BrowserWindow,Menu,protocol,net,session,shell,ipcMain}=require('electron');
 const path=require('node:path');
 const fs=require('node:fs');
 const os=require('node:os');
@@ -13,11 +13,14 @@ let win;
 function external(url){try{const u=new URL(url);if(u.protocol==='https:')void shell.openExternal(u.href).catch(console.error);}catch{}}
 function isLocal(url){try{const u=new URL(url);return u.protocol==='crystal:'&&u.hostname==='simulator';}catch{return false;}}
 function createWindow(){
-  win=new BrowserWindow({title:'Crystal Tech Simulator · Windows 1.0.0',width:1550,height:950,minWidth:900,minHeight:620,show:!smoke,backgroundColor:'#151b20',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,spellcheck:false,backgroundThrottling:!smoke}});
+  win=new BrowserWindow({title:'Crystal Tech Simulator · Windows '+app.getVersion()+'',width:1550,height:950,minWidth:900,minHeight:620,show:!smoke,backgroundColor:'#151b20',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,spellcheck:false,backgroundThrottling:!smoke,preload:path.join(__dirname,'preload.cjs')}});
   win.webContents.setWindowOpenHandler(({url})=>{external(url);return {action:'deny'}});
   win.webContents.on('will-navigate',(e,url)=>{if(!isLocal(url)){e.preventDefault();external(url);}});
   win.webContents.on('will-redirect',(e,url)=>{if(!isLocal(url))e.preventDefault();});
   win.webContents.on('will-attach-webview',e=>e.preventDefault());
+  const publishFullscreen=()=>{if(win&&!win.isDestroyed())win.webContents.send('desktop:fullscreen-changed',win.isFullScreen());};
+  win.on('enter-full-screen',publishFullscreen);
+  win.on('leave-full-screen',publishFullscreen);
   win.on('closed',()=>{win=null;});
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     {label:'File',submenu:[{label:'Open simulator',click:()=>win?.loadURL(home)},{label:'Show downloads folder',click:()=>shell.openPath(app.getPath('downloads'))},{type:'separator'},{role:'quit'}]},
@@ -40,11 +43,43 @@ function createWindow(){
     const restored=await win.webContents.executeJavaScript("document.getElementById('ecoPriority').checked && !!localStorage.getItem('rok-crystal3:plan:schema300:v1')");
     if(!restored)throw Error('Saved plan not restored after reload');
     console.log('Plan restored successfully after reload');
+    win.show();
+    const waitFullscreen=async(expected)=>{
+      for(let i=0;i<60;i++){
+        const pressed=await win.webContents.executeJavaScript("document.getElementById('desktopFullscreen')?.getAttribute('aria-pressed')");
+        if(win.isFullScreen()===expected&&pressed===String(expected))return;
+        await new Promise(resolve=>setTimeout(resolve,100));
+      }
+      throw Error('Fullscreen state did not synchronize: '+expected);
+    };
+    await waitFullscreen(false);
+    await win.webContents.executeJavaScript("document.getElementById('desktopFullscreen').click()",true);
+    await waitFullscreen(true);
+    await win.webContents.executeJavaScript("document.getElementById('desktopFullscreen').click()",true);
+    await waitFullscreen(false);
+    win.setFullScreen(true);
+    await waitFullscreen(true);
+    win.setFullScreen(false);
+    await waitFullscreen(false);
+    if(errors.length)throw Error('Renderer errors during fullscreen test');
+    console.log('Fullscreen button enter/exit and native window synchronization passed');
     app.exit(0);
   }).catch(e=>{console.error(e);if(smoke)app.exit(1);});
   if(smoke)setTimeout(()=>{console.error('Smoke test timeout');app.exit(1);},90000).unref();
 }
 app.whenReady().then(()=>{
+  function trustedFullscreenSender(event){
+    return !!win&&!win.isDestroyed()&&event.sender===win.webContents&&event.senderFrame===win.webContents.mainFrame&&event.senderFrame.url.split(/[?#]/)[0]===home;
+  }
+  ipcMain.handle('desktop:fullscreen-state',event=>{
+    if(!trustedFullscreenSender(event))throw Error('Forbidden');
+    return win.isFullScreen();
+  });
+  ipcMain.handle('desktop:fullscreen-toggle',event=>{
+    if(!trustedFullscreenSender(event))throw Error('Forbidden');
+    win.setFullScreen(!win.isFullScreen());
+    return win.isFullScreen();
+  });
   protocol.handle('crystal',request=>{
     try{
       const u=new URL(request.url);

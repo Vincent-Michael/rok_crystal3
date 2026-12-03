@@ -1,0 +1,8 @@
+#desktopFullscreen{position:fixed;top:10px;right:14px;z-index:90;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:7px 12px;border:1px solid #6b9eb6;border-radius:7px;background:#1a303e;color:#d4f5ff;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0007}
+#desktopFullscreen svg{width:16px;height:16px;flex:none}
+#desktopFullscreen:hover{background:#294958;border-color:#a6e3ff}
+#desktopFullscreen[aria-pressed=true]{background:#295063;border-color:#86d3ec}
+#desktopFullscreen:focus-visible{outline:2px solid #c2f0ff;outline-offset:3px}
+#desktopFullscreen:disabled{opacity:.5;cursor:default}
+.hero-badges{padding-right:154px}
+@media(max-width:700px){#desktopFullscreen{right:7px;top:7px;padding:6px 9px}.hero-badges{padding-right:128px}}

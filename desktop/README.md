@@ -1,4 +1,4 @@
-# Crystal Tech Simulator – Windows 1.0.0
+# Crystal Tech Simulator – Windows 1.0.1
 
 Based on the existing Schema 300 simulator v1.4.188. The website on main is unchanged.
 
@@ -11,4 +11,6 @@ Run `npm install`, `npm test`, `npm run stage`, `npm run test:desktop`, then `np
 
 The renderer is isolated and does not request remote HTTP(S) resources. Existing embedded icons are bundled; additional fallback images are fetched at build time where available. See offline-assets-report.json for omissions. Missing images retain the simulator's fallback display. External links open in the system browser. Existing browser plans can be transferred using the original Export/Import function; browser localStorage is not migrated automatically. The application stores local state in its own persistent profile. No automatic updates or code signing in this version.
 
-The original simulator calculations, settings, exports and UI are unchanged except for localization of fallback image references in the staged copy. Installer and portable version use the same persistent profile.
+The original simulator calculations, settings, exports and UI are unchanged except for localization of fallback image references and the desktop-only fullscreen button in the staged copy. Installer and portable version use the same persistent profile.
+
+Use the Fullscreen button in the top-right corner (or F11) to enter and leave native fullscreen.
