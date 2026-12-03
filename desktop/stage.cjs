@@ -6,6 +6,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(__dirname,'web');
   await fs.rm(out,{recursive:true,force:true});await fs.mkdir(out,{recursive:true});
   for(const name of ['index.html','bundles.html','schema300-icons.js','assets','data'])await fs.cp(path.join(root,name),path.join(out,name),{recursive:true});
   let html=await fs.readFile(path.join(out,'index.html'),'utf8');
+  // Normalize checkout line endings before matching multi-line HTML/JS anchors.
+  html=html.replace(/\r\n/g,'\n');
   const match=html.match(/<script[^>]*id="assetSources"[^>]*>([\s\S]*?)<\/script>/);
   if(!match)throw Error('Missing assetSources');
   const sources=JSON.parse(match[1]),context={window:{}};
