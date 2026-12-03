@@ -54,6 +54,9 @@ function createWindow(){
     const restored=await win.webContents.executeJavaScript("document.getElementById('ecoPriority').checked && !!localStorage.getItem('rok-crystal3:plan:schema300:v1')");
     if(!restored)throw Error('Saved plan not restored after reload');
     console.log('Plan restored successfully after reload');
+    const exportUI=await win.webContents.executeJavaScript(`(()=>({removed:!document.getElementById('save')&&!document.body.innerText.includes('HTML is an offline copy of the simulator.'),remaining:['importPlan','exportPlan','csv','orderCSV'].every(id=>{const el=document.getElementById(id);return !!el&&typeof el.onclick==='function'} )}))()`);
+    if(!exportUI.removed||!exportUI.remaining)throw Error('Desktop export UI regression: '+JSON.stringify(exportUI));
+    console.log('Save HTML removed; JSON and CSV controls retained');
     win.show();
     if(Menu.getApplicationMenu()!==null||win.isMenuBarVisible())throw Error('Native menu was not removed');
     console.log('Native menu removed');

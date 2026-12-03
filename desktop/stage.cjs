@@ -34,6 +34,12 @@ const root=path.resolve(__dirname,'..'),out=path.join(__dirname,'web');
   html=html.replace('</head>','<link rel="stylesheet" href="desktop-fullscreen.css"></head>');
   html=html.replace('</body>',"<button id=\"desktopFullscreen\" type=\"button\" aria-pressed=\"false\" title=\"Enter fullscreen (F11)\" disabled><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4H4v5 M15 4h5v5 M4 15v5h5 M20 15v5h-5\"/></svg><span>Fullscreen</span></button><script src=\"desktop-fullscreen.js\"></script></body>");
   for(const name of ['desktop-fullscreen.css','desktop-fullscreen.js'])await fs.copyFile(path.join(__dirname,name),path.join(out,name));
+  // The installed application does not need a separate HTML snapshot export.
+  for(const [from,to] of [["<button id=\"save\">Save HTML</button>",""],["CSV is for spreadsheets; HTML is an offline copy of the simulator.","CSV is for spreadsheets."],["const original=\"<!doctype html>\\n\"+document.documentElement.outerHTML;\n$(\"save\").onclick=()=>download(\"index.html\",original,\"text/html;charset=utf-8\");",""]]){
+    if(html.split(from).length!==2)throw Error('Desktop HTML export removal anchor missing or duplicated: '+from);
+    html=html.replace(from,to);
+  }
+  if(html.includes('id="save"')||html.includes('$("save")')||html.includes('HTML is an offline copy of the simulator.'))throw Error('HTML save feature remains');
   await fs.writeFile(path.join(out,'index.html'),html);
   await fs.writeFile(path.join(out,'offline-assets-report.json'),JSON.stringify({embedded:Object.keys(embedded).length,local:Object.keys(local).length,missing},null,2));
   console.log('Offline assets',Object.keys(embedded).length,Object.keys(local).length,'missing:',missing);

@@ -1,4 +1,4 @@
-# Crystal Tech Simulator – Windows 1.0.2
+# Crystal Tech Simulator – Windows 1.0.3
 
 Based on the existing Schema 300 simulator v1.4.188. The website on main is unchanged.
 
@@ -16,3 +16,5 @@ The original simulator calculations, settings, exports and UI are unchanged exce
 Use the Fullscreen button in the top-right corner (or F11) to enter and leave native fullscreen.
 
 The native File / View / Help menu bar is removed. The Windows title bar remains; F11, F5, Ctrl+R, Ctrl+Plus/Minus and Ctrl+0 remain available.
+
+The desktop-only Save HTML export and its help text are removed; JSON plan import/export and CSV exports remain available. The website retains its HTML export.
