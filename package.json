@@ -1,0 +1,58 @@
+{
+  "name": "rok-crystal-tech-simulator",
+  "version": "1.0.0",
+  "description": "Rise of Kingdoms Crystal Technology 3.0 desktop simulator",
+  "author": "Vinc69cmAløT",
+  "main": "desktop/main.cjs",
+  "private": true,
+  "scripts": {
+    "stage": "node desktop/stage.cjs",
+    "start": "npm run stage && electron .",
+    "test": "node scripts/test_planner.cjs",
+    "test:desktop": "electron . --smoke-test",
+    "dist": "npm run stage && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.vinc69cmalot.crystaltech",
+    "productName": "Crystal Tech Simulator",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/web/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "Crystal-Tech-Simulator-Setup-${version}-x64.exe"
+    },
+    "portable": {
+      "artifactName": "Crystal-Tech-Simulator-Portable-${version}-x64.exe"
+    }
+  }
+}
