@@ -13,7 +13,7 @@ let win;
 function external(url){try{const u=new URL(url);if(u.protocol==='https:')void shell.openExternal(u.href).catch(console.error);}catch{}}
 function isLocal(url){try{const u=new URL(url);return u.protocol==='crystal:'&&u.hostname==='simulator';}catch{return false;}}
 function createWindow(){
-  win=new BrowserWindow({title:'Crystal Tech Simulator · Windows 1.0.0',width:1550,height:950,minWidth:900,minHeight:620,show:!smoke,backgroundColor:'#151b20',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,spellcheck:false}});
+  win=new BrowserWindow({title:'Crystal Tech Simulator · Windows 1.0.0',width:1550,height:950,minWidth:900,minHeight:620,show:!smoke,backgroundColor:'#151b20',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,spellcheck:false,backgroundThrottling:!smoke}});
   win.webContents.setWindowOpenHandler(({url})=>{external(url);return {action:'deny'}});
   win.webContents.on('will-navigate',(e,url)=>{if(!isLocal(url)){e.preventDefault();external(url);}});
   win.webContents.on('will-redirect',(e,url)=>{if(!isLocal(url))e.preventDefault();});
@@ -25,15 +25,24 @@ function createWindow(){
     {label:'Help',submenu:[{label:'Online simulator',click:()=>external('https://vincent-michael.github.io/rok_crystal3/')},{label:'Project on GitHub',click:()=>external('https://github.com/Vincent-Michael/rok_crystal3')}]}
   ]));
   const errors=[];
-  if(smoke)win.webContents.on('console-message',(_event,details)=>{if(details.level==='error'||details.level===3)errors.push(details.message);});
+  if(smoke){
+    win.webContents.on('console-message',event=>{if(event.level==='error'||event.level===3){errors.push(event.message);console.error(event.message);}});
+    win.webContents.on('render-process-gone',(_event,details)=>{console.error('Renderer terminated',details);app.exit(1);});
+    win.webContents.on('did-fail-load',(_event,code,description,url,isMainFrame)=>{if(isMainFrame){console.error('Load failed',code,description,url);app.exit(1);}});
+  }
   win.loadURL(home).then(async()=>{
     if(!smoke)return;
-    const result=await win.webContents.executeJavaScript(`(async()=>{const dataset=JSON.parse(document.getElementById('dataset').textContent);const initial=!!document.getElementById('nodes').children.length;localStorage.setItem('desktop-smoke','ok');const storage=localStorage.getItem('desktop-smoke')==='ok';localStorage.removeItem('desktop-smoke');document.getElementById('maxEcoTech').click();await new Promise(r=>setTimeout(r,350));return {technologies:dataset.length,levels:dataset.reduce((n,t)=>n+t.rows.length,0),initial,storage,icons:!!window.SCHEMA300_CRYSTAL_ICONS,guide:!!document.getElementById('guidePanel'),version:document.body.innerText.includes('v1.4.188')};})()`);
+    console.log('Simulator loaded; checking renderer, assets and preset');
+    const result=await win.webContents.executeJavaScript(`(()=>{const dataset=JSON.parse(document.getElementById('dataset').textContent);const initial=!!document.getElementById('nodes').children.length;const key='rok-crystal3:plan:schema300:v1';const before=localStorage.getItem(key);let confirmations=0;const confirm=window.confirm;let canceled,applied;try{window.confirm=()=>{confirmations++;return false};document.getElementById('maxEcoTech').click();canceled=localStorage.getItem(key)===before;window.confirm=()=>{confirmations++;return true};document.getElementById('maxEcoTech').click();applied=localStorage.getItem(key);}finally{window.confirm=confirm}return {technologies:dataset.length,levels:dataset.reduce((n,t)=>n+t.rows.length,0),initial,canceled,confirmations,storage:!!applied&&applied!==before,eco:document.getElementById('ecoPriority').checked,guide:!!document.getElementById('guidePanel'),icons:!!window.SCHEMA300_CRYSTAL_ICONS,version:document.body.innerText.includes('v1.4.188')};})()`,true);
     console.log(JSON.stringify({result,errors}));
-    if(result.technologies!==45||result.levels!==421||!result.initial||!result.storage||!result.icons||!result.guide||!result.version)throw Error('Desktop smoke test failed');
+    if(result.technologies!==45||result.levels!==421||!result.initial||!result.canceled||result.confirmations!==2||!result.storage||!result.eco||!result.icons||!result.guide||!result.version||errors.length)throw Error('Desktop smoke test failed');
+    await win.loadURL(home);
+    const restored=await win.webContents.executeJavaScript("document.getElementById('ecoPriority').checked && !!localStorage.getItem('rok-crystal3:plan:schema300:v1')");
+    if(!restored)throw Error('Saved plan not restored after reload');
+    console.log('Plan restored successfully after reload');
     app.exit(0);
   }).catch(e=>{console.error(e);if(smoke)app.exit(1);});
-  if(smoke)setTimeout(()=>{console.error('Smoke test timeout');app.exit(1);},30000).unref();
+  if(smoke)setTimeout(()=>{console.error('Smoke test timeout');app.exit(1);},90000).unref();
 }
 app.whenReady().then(()=>{
   protocol.handle('crystal',request=>{
@@ -46,8 +55,8 @@ app.whenReady().then(()=>{
       return net.fetch(pathToFileURL(target).href);
     }catch{return new Response('Bad request',{status:400});}
   });
-  session.defaultSession.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false));
-  session.defaultSession.setPermissionCheckHandler(()=>false);
+  session.defaultSession.setPermissionRequestHandler((_wc,permission,callback,details)=>callback(permission==='clipboard-sanitized-write'&&isLocal(details.requestingUrl)));
+  session.defaultSession.setPermissionCheckHandler((_wc,permission,origin)=>permission==='clipboard-sanitized-write'&&isLocal(origin));
   // Renderer never loads remote resources; links open in the system browser.
   session.defaultSession.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*']},(_details,callback)=>callback({cancel:true}));
   createWindow();
