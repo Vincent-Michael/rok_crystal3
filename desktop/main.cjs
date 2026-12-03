@@ -13,7 +13,7 @@ let win;
 function external(url){try{const u=new URL(url);if(u.protocol==='https:')void shell.openExternal(u.href).catch(console.error);}catch{}}
 function isLocal(url){try{const u=new URL(url);return u.protocol==='crystal:'&&u.hostname==='simulator';}catch{return false;}}
 function createWindow(){
-  win=new BrowserWindow({title:'Crystal Tech Simulator · Windows '+app.getVersion()+'',width:1550,height:950,minWidth:900,minHeight:620,show:!smoke,backgroundColor:'#151b20',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,spellcheck:false,backgroundThrottling:!smoke,preload:path.join(__dirname,'preload.cjs')}});
+  win=new BrowserWindow({title:'Crystal Tech Simulator · Windows '+app.getVersion()+'',width:1550,height:950,minWidth:900,minHeight:620,show:!smoke,autoHideMenuBar:true,backgroundColor:'#151b20',webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,spellcheck:false,backgroundThrottling:!smoke,preload:path.join(__dirname,'preload.cjs')}});
   win.webContents.setWindowOpenHandler(({url})=>{external(url);return {action:'deny'}});
   win.webContents.on('will-navigate',(e,url)=>{if(!isLocal(url)){e.preventDefault();external(url);}});
   win.webContents.on('will-redirect',(e,url)=>{if(!isLocal(url))e.preventDefault();});
@@ -22,11 +22,22 @@ function createWindow(){
   win.on('enter-full-screen',publishFullscreen);
   win.on('leave-full-screen',publishFullscreen);
   win.on('closed',()=>{win=null;});
-  Menu.setApplicationMenu(Menu.buildFromTemplate([
-    {label:'File',submenu:[{label:'Open simulator',click:()=>win?.loadURL(home)},{label:'Show downloads folder',click:()=>shell.openPath(app.getPath('downloads'))},{type:'separator'},{role:'quit'}]},
-    {label:'View',submenu:[{role:'reload'},{role:'resetZoom'},{role:'zoomIn'},{role:'zoomOut'},{role:'togglefullscreen'}]},
-    {label:'Help',submenu:[{label:'Online simulator',click:()=>external('https://vincent-michael.github.io/rok_crystal3/')},{label:'Project on GitHub',click:()=>external('https://github.com/Vincent-Michael/rok_crystal3')}]}
-  ]));
+  win.removeMenu();
+  win.webContents.on('before-input-event',(event,input)=>{
+    if(input.type!=='keyDown'||input.isAutoRepeat)return;
+    const key=input.key.toLowerCase();
+    if(key==='f11'&&!input.alt&&!input.control&&!input.meta&&!input.shift){
+      event.preventDefault();
+      win.setFullScreen(!win.isFullScreen());
+    }else if(key==='f5'||((input.control||input.meta)&&key==='r'&&!input.alt)){
+      event.preventDefault();
+      win.webContents.reload();
+    }else if((input.control||input.meta)&&!input.alt&&['+','=','-','0'].includes(key)){
+      event.preventDefault();
+      const wc=win.webContents;
+      wc.setZoomLevel(key==='0'?0:Math.max(-3,Math.min(5,wc.getZoomLevel()+(key==='-'?-1:1))));
+    }
+  });
   const errors=[];
   if(smoke){
     win.webContents.on('console-message',event=>{if(event.level==='error'||event.level===3){errors.push(event.message);console.error(event.message);}});
@@ -44,6 +55,8 @@ function createWindow(){
     if(!restored)throw Error('Saved plan not restored after reload');
     console.log('Plan restored successfully after reload');
     win.show();
+    if(Menu.getApplicationMenu()!==null||win.isMenuBarVisible())throw Error('Native menu was not removed');
+    console.log('Native menu removed');
     const waitFullscreen=async(expected)=>{
       for(let i=0;i<60;i++){
         const pressed=await win.webContents.executeJavaScript("document.getElementById('desktopFullscreen')?.getAttribute('aria-pressed')");
@@ -61,6 +74,13 @@ function createWindow(){
     await waitFullscreen(true);
     win.setFullScreen(false);
     await waitFullscreen(false);
+    win.webContents.sendInputEvent({type:'keyDown',keyCode:'F11'});
+    win.webContents.sendInputEvent({type:'keyUp',keyCode:'F11'});
+    await waitFullscreen(true);
+    win.webContents.sendInputEvent({type:'keyDown',keyCode:'F11'});
+    win.webContents.sendInputEvent({type:'keyUp',keyCode:'F11'});
+    await waitFullscreen(false);
+    if(win.isMenuBarVisible())throw Error('Native menu reappeared after fullscreen');
     if(errors.length)throw Error('Renderer errors during fullscreen test');
     console.log('Fullscreen button enter/exit and native window synchronization passed');
     app.exit(0);
@@ -68,6 +88,7 @@ function createWindow(){
   if(smoke)setTimeout(()=>{console.error('Smoke test timeout');app.exit(1);},90000).unref();
 }
 app.whenReady().then(()=>{
+  Menu.setApplicationMenu(null);
   function trustedFullscreenSender(event){
     return !!win&&!win.isDestroyed()&&event.sender===win.webContents&&event.senderFrame===win.webContents.mainFrame&&event.senderFrame.url.split(/[?#]/)[0]===home;
   }

@@ -1,6 +1,6 @@
 {
   "name": "rok-crystal-tech-simulator",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Rise of Kingdoms Crystal Technology 3.0 desktop simulator",
   "author": "Vinc69cmAløT",
   "main": "desktop/main.cjs",
