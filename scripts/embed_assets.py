@@ -75,6 +75,22 @@ if logo.is_file():
     artwork = artwork.crop(alpha.getbbox())
     artwork.save(out / "assets/crystal-tech-3-logo-transparent.webp",
                  "WEBP", quality=92, method=6)
+    # A browser tab needs a square emblem, not the full horizontal wordmark.
+    crest = artwork.crop((0, 0, round(artwork.width * 0.325), artwork.height))
+    crest = crest.crop(crest.getbbox())
+    icon = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    crest.thumbnail((244, 244), Image.Resampling.LANCZOS)
+    icon.alpha_composite(crest, ((256 - crest.width) // 2, (256 - crest.height) // 2))
+    icon.save(out / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    icon.resize((32, 32), Image.Resampling.LANCZOS).save(out / "assets/favicon-32.png")
+    icon.resize((180, 180), Image.Resampling.LANCZOS).save(out / "assets/apple-touch-icon.png")
+    html, icon_count = re.subn(
+        r'<link rel="icon"[^>]*>',
+        '<link rel="icon" href="favicon.ico?v=1.4.201" sizes="any">\n'
+        '<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=1.4.201">\n'
+        '<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=1.4.201">',
+        html, count=1)
+    assert icon_count == 1
 else:
     html = re.sub(r'<img class="hero-brand-logo"[^>]*>', '', html, count=1)
 (out / "index.html").write_text(html, encoding="utf-8")
