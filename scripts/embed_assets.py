@@ -3,7 +3,7 @@ import base64
 import concurrent.futures
 import json
 import re
-import shutil
+from PIL import Image, ImageDraw, ImageFilter
 import urllib.request
 from pathlib import Path
 
@@ -59,7 +59,22 @@ out.mkdir(exist_ok=True)
 logo = root / "assets/crystal-tech-3-logo.webp"
 if logo.is_file():
     (out / "assets").mkdir(exist_ok=True)
-    shutil.copyfile(logo, out / "assets/crystal-tech-3-logo.webp")
+    # Remove only the connected dark navy exterior of the uploaded logo.
+    # Preserve the enclosed crest, lettering, blue crystal glow and subtitle plaque.
+    with Image.open(logo) as source:
+        artwork = source.convert("RGB")
+    background = Image.new("L", artwork.size)
+    background.putdata([
+        255 if r < 23 and g < 45 and b < 82 else 0
+        for r, g, b in artwork.getdata()
+    ])
+    ImageDraw.floodfill(background, (0, 0), 128, thresh=0)
+    alpha = background.point(lambda value: 0 if value == 128 else 255)
+    alpha = alpha.filter(ImageFilter.GaussianBlur(0.65))
+    artwork.putalpha(alpha)
+    artwork = artwork.crop(alpha.getbbox())
+    artwork.save(out / "assets/crystal-tech-3-logo-transparent.webp",
+                 "WEBP", quality=92, method=6)
 else:
     html = re.sub(r'<img class="hero-brand-logo"[^>]*>', '', html, count=1)
 (out / "index.html").write_text(html, encoding="utf-8")
