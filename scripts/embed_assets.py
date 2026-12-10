@@ -3,6 +3,7 @@ import base64
 import concurrent.futures
 import json
 import re
+import shutil
 import urllib.request
 from pathlib import Path
 
@@ -54,6 +55,13 @@ html, count = re.subn(r'(<script type="application/json" id="gameAssets">).*?(</
 assert count == 1
 out = root / "_site"
 out.mkdir(exist_ok=True)
+# The branding file is optional: keep the original title if it is absent.
+logo = root / "assets/crystal-tech-3-logo.webp"
+if logo.is_file():
+    (out / "assets").mkdir(exist_ok=True)
+    shutil.copyfile(logo, out / "assets/crystal-tech-3-logo.webp")
+else:
+    html = re.sub(r'<img class="hero-brand-logo"[^>]*>', '', html, count=1)
 (out / "index.html").write_text(html, encoding="utf-8")
 (out / ".nojekyll").touch()
 cards = sum((f"img_CrystalResearch_New_Awakening{t['id'] - 1041}" if t["awake"] else t["pic"]) in assets for t in data)
