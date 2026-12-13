@@ -2447,7 +2447,7 @@
     "description": "Reduces the number of Crystals required to research Crystal Research Center technologies.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL_DESC10",
     "buffLabels": [
-      "Crystal Cost Reduction"
+      "Crystal Cost"
     ],
     "descriptionNote": ""
   },
@@ -3374,7 +3374,7 @@
     "description": "Increases the Health of all unit types.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL3_NAME05_DESC",
     "buffLabels": [
-      "All Unit Health"
+      "Troop Health"
     ],
     "descriptionNote": ""
   },
@@ -3549,7 +3549,7 @@
     "description": "Further reduces the number of Crystals required to research Crystal Research Center technologies.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL_DESC16",
     "buffLabels": [
-      "Crystal Cost Reduction"
+      "Crystal Cost"
     ],
     "descriptionNote": ""
   },
@@ -5338,7 +5338,7 @@
     "description": "Reduces the resource cost of healing Tier 5 troops.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL_DESC33",
     "buffLabels": [
-      "T5 Healing Cost Reduction"
+      "Healing Cost"
     ],
     "descriptionNote": ""
   },
@@ -6357,7 +6357,7 @@
     "description": "Your troops deal more damage.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL3_NAME06_DESC",
     "buffLabels": [
-      "Damage Bonus"
+      "Damage Boost"
     ],
     "descriptionNote": ""
   },
@@ -6429,7 +6429,7 @@
     "description": "Unlocks the ability to use Gems to instantly return defeated troops to your city. Automatic mode turns off at 00:00 UTC.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL_DESC35",
     "buffLabels": [
-      "Raw Unlock Parameter"
+      "Unlocks Rapid Retreat"
     ],
     "descriptionNote": "The export confirms the raw unlock parameter 6, not a Gem price. Timing and automatic-mode rules in the existing description are not independently verified by this export."
   },
@@ -6798,7 +6798,7 @@
     "description": "Your units take less damage from infantry units.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL3_NAME07_DESC",
     "buffLabels": [
-      "Damage Reduction vs Infantry"
+      "Infantry Damage Reduction"
     ],
     "descriptionNote": ""
   },
@@ -6979,7 +6979,7 @@
     "description": "Your units take less damage from cavalry units.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL3_NAME08_DESC",
     "buffLabels": [
-      "Damage Reduction vs Cavalry"
+      "Cavalry Damage Reduction"
     ],
     "descriptionNote": ""
   },
@@ -7160,7 +7160,7 @@
     "description": "Your units take less damage from archer units.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL3_NAME09_DESC",
     "buffLabels": [
-      "Damage Reduction vs Archers"
+      "Archer Damage Reduction"
     ],
     "descriptionNote": ""
   },
@@ -7341,7 +7341,7 @@
     "description": "Your units take less damage from siege units.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL3_NAME10_DESC",
     "buffLabels": [
-      "Damage Reduction vs Siege Units"
+      "Siege Unit Damage Reduction"
     ],
     "descriptionNote": ""
   },
@@ -7534,7 +7534,7 @@
     "description": "Further reduces the resource cost of healing Tier 5 troops.",
     "descriptionKey": "LC_RESEARCH_NEW_CRYSTAL_DESC44",
     "buffLabels": [
-      "T5 Healing Cost Reduction"
+      "Healing Cost"
     ],
     "descriptionNote": ""
   },

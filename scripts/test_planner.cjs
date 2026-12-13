@@ -205,3 +205,18 @@ assert.equal(guideAligned.complete,true);
 assert.equal(ctx.guideCostComparison(guideAligned.entries,empty,25,0,true,guideOptimized).difference,0);
 assert.equal(ctx.guideCostComparison(guideUnoptimized.slice(1),empty,25,0,true,guideOptimized).ok,false);
 console.log("Reduced crystal regression tests passed: exact rounding, per-level flat costs, guide comparison and optimized order.");
+
+// In-game effect display regression: signed reductions and display-only Karaku ordering.
+const detailStart=html.indexOf("function selectedDetailBuff(t,level){");
+const detailEnd=html.indexOf("function renderDetailBuff(t,level){",detailStart);
+assert.ok(detailStart>=0&&detailEnd>detailStart);
+vm.runInContext(html.slice(detailStart,detailEnd),ctx);
+assert.equal(ctx.selectedDetailBuff(by[1012],5),"−5%");
+assert.equal(ctx.selectedDetailBuff(by[1017],10),"−10%");
+assert.equal(ctx.selectedDetailBuff(by[1026],10),"−15%");
+assert.equal(ctx.selectedDetailBuff(by[1039],10),"−25%");
+assert.equal(ctx.detailBuffEffects(by[1013],15).map(e=>e.label).join("|"),"Damage to Karaku Warriors|Crystal Income");
+assert.equal(ctx.selectedDetailBuff(by[1033],1),"Unlocked");
+assert.equal(ctx.selectedDetailBuff(by[1033],0),"Locked");
+assert.ok(html.includes('id="dataQuality"')&&html.includes("13 Dec 2026"));
+console.log("In-game effect labels, signs, utility display, and evidence panel verified.");

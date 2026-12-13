@@ -51,3 +51,7 @@ The supplied November 2026 KingsCodex Crystal Buildings graphic matches the exis
 ## v1.4.15 Prerequisite rules
 
 All 421 schema-300 rows checked against technique_crystaltechnique.csv (center, prerequisite IDs/levels, relation). Relation 0 uses AND; relation 1 uses OR, based on lc_research.dat: Upgrade any of these techs to level ... to unlock. OR applies to Barbarian Bounties levels 1, 5, 8, 10 and Call to Arms II level 8. Manual upgrade, downgrade, automatic unlocks, path expansion, sequence and UI use the same predicate. Automatic paths prefer an already satisfied alternative, otherwise the cheapest feasible additional base-cost branch (local choice, not global optimization). Live-game OR behavior still needs confirmation.
+
+## v1.4.202 In-game verification (13 Dec 2026)
+
+Heroic Anthem – Pioneer recording confirms the visible technology effects and Awakening conditions. The simulator now uses in-game terminology for Troop Health, Damage Boost, Crystal Cost, Healing Cost, the four Expert effects and Rapid Retreat. Negative signs are display-only for cost reductions; Karaku Reports displays damage before crystal income while preserving raw channel mapping. Data Quality distinguishes the recording from game-file-sourced research costs/times and calculation assumptions. No raw research rows, prerequisites, costs, or buff values changed.
